@@ -778,7 +778,7 @@
         "path": [{"params":["Path","Paint"],"returns":"void"},{"params":["string","string","string","float"],"returns":"DrawNode"}],
         "text": [{"params":["string","float","float","Font","Paint"],"returns":"void"},{"params":["float","float","float","string","string"],"returns":"DrawNode"},{"params":["float","float","float","string","string","float"],"returns":"DrawNode"}],
         "image": [{"params":["Image","float","float"],"returns":"void"},{"params":["string","float","float","float","float"],"returns":"DrawNode"}],
-        "image_rect": [{"params":["Image","float","float","float","float"],"returns":"void"}],
+        "image_rect": [{"params":["Image","float","float","float","float"],"returns":"void"},{"params":["Image","float","float","float","float","Paint"],"returns":"void"}],
         "svg": [{"params":["Svg","float","float","float","float"],"returns":"void"}],
         "picture": [{"params":["Picture","float","float","float","float"],"returns":"void"}],
         "save": [{"params":[],"returns":"void"}],
@@ -1011,6 +1011,34 @@
         "render": [{"params":["float","float","string"],"returns":"Svg"}]
       }
     },
+    "Molecule": {
+      "methods": {
+        "atom_count": [{"params":[],"returns":"int"}],
+        "residue_count": [{"params":[],"returns":"int"}],
+        "chain_count": [{"params":[],"returns":"int"}],
+        "hetero_count": [{"params":[],"returns":"int"}],
+        "contact_count": [{"params":["float"],"returns":"int"}]
+      }
+    },
+    "Experience": {
+      "methods": {
+        "output": [{"params":["string"],"returns":"Experience"}],
+        "parameter": [{"params":["string","float","float","float","float"],"returns":"float"}],
+        "value": [{"params":["string"],"returns":"float"}],
+        "frame": [{"params":["int"],"returns":"void"}],
+        "clear": [{"params":["string"],"returns":"void"}],
+        "line": [{"params":["float","float","float","float","string","float"],"returns":"void"}],
+        "rect": [{"params":["float","float","float","float","string"],"returns":"void"}],
+        "circle": [{"params":["float","float","float","string"],"returns":"void"}],
+        "text": [{"params":["string","float","float","float","string"],"returns":"void"}],
+        "entity": [{"params":["string","string","float","float"],"returns":"void"}],
+        "sphere": [{"params":["float","float","float","float","string"],"returns":"void"}],
+        "line3d": [{"params":["float","float","float","float","float","float","string","float"],"returns":"void"}],
+        "entity3d": [{"params":["string","string","float","float","float"],"returns":"void"}],
+        "molecule": [{"params":["Molecule","float","float","float","float"],"returns":"void"}],
+        "end": [{"params":[],"returns":"void"}]
+      }
+    },
     "Video": {
       "methods": {
         "size": [{"params":["int","int"],"returns":"void"}],
@@ -1157,6 +1185,9 @@
     "pdf_document": [{"params":["float","float"],"returns":"PdfDocument"}],
     "picture_file": [{"params":["string"],"returns":"Picture"}],
     "keyframes": [{"params":[],"returns":"Keyframes"}],
+    "experience": [{"params":["string","int","int","int","int"],"returns":"Experience"}],
+    "experience_callbacks": [{"params":["string","string"],"returns":"void"}],
+    "molecule_pdb": [{"params":["string"],"returns":"Molecule"}],
     "template_svg": [{"params":["string"],"returns":"TemplateSvg"}],
     "mix": [{"params":["string","string","float"],"returns":"string"}],
     "point_cloud": [{"params":[],"returns":"PointCloud"}],
@@ -1173,5 +1204,9 @@
     "canvas": "Canvas",
     "video": "Video",
     "out": "Output"
+  },
+  "interfaces": {
+    "Configure": {"params": [], "returns": "Experience"},
+    "Frame": {"params": [{"name": "scene", "type": "Experience"}, {"name": "index", "type": "int"}], "returns": "void"}
   }
 }
