@@ -46,6 +46,8 @@ mutations=[
  ('doc-permissions','docs/release-pipeline.md','| promote | contents:write; actions:read |','| promote | contents:read; actions:read |'),
  ('stage-b27-template','scripts/stage-public-content.py','current = (template / template_relative)','current = (Path(__file__).resolve().parents[1] / relative)'),
  ('windows-sha256sum-stdin','scripts/install-hosts.sh','sha256sum < "$asset"','sha256sum "$asset"'),
+ ('runtime-glibc-floor','scripts/verify-runtime-asset.py','GLIBC_FLOOR = (2, 34, 0)','GLIBC_FLOOR = (2, 35, 0)'),
+ ('runtime-launcher-elf-check','scripts/verify-runtime-asset.py','max_glibc = max(max_glibc, check_elf(asset.name, launcher, machine, path))','pass'),
 ]
 with tempfile.TemporaryDirectory(prefix='release-mutations-') as temporary:
  root=Path(temporary)
