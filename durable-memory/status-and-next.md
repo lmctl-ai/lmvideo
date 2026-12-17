@@ -11,3 +11,12 @@ dispatch runs cannot be turned green by re-running; replay of older candidates i
 
 Next: cut a new candidate from lmctlhq/lmvideo (the owner or broker does this, not by hand) and confirm the broker and
 platform runs pass. Revoke bad tags in `REVOKED` per the pipeline doc if they must not be replayed.
+
+### Linux glibc floor gate (issue #1, 2026-12-17)
+
+- `scripts/verify-runtime-asset.py` now enforces `GLIBC_FLOOR = (2, 34, 0)` (down from `2.35`) and inspects both the
+  outer self-extracting launcher ELF and every bundled runtime ELF (commit `485bf4d`).
+- Covered by offline unit tests (`tests/test_release_runtime.py`) and mutation controls (`tests/mutate-release-pipeline.py`:
+  `runtime-glibc-floor` and `runtime-launcher-elf-check`).
+- Issue #1 remains open until the next release (built against the `<= 2.34` glibc floor) is published and verified;
+  once that release is published, update `README.md` (which currently documents `glibc 2.35+` for the earlier pinned release).
