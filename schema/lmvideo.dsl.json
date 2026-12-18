@@ -1017,7 +1017,13 @@
         "residue_count": [{"params":[],"returns":"int"}],
         "chain_count": [{"params":[],"returns":"int"}],
         "hetero_count": [{"params":[],"returns":"int"}],
-        "contact_count": [{"params":["float"],"returns":"int"}]
+        "contact_count": [{"params":["float"],"returns":"int"}],
+        "show_residue": [{"params":["string","int"],"returns":"int"}],
+        "show_atom": [{"params":["string","int","string"],"returns":"int"}],
+        "measure": [{"params":["string","int","string","string","int","string"],"returns":"float"}],
+        "trace_backbone": [{"params":["string"],"returns":"int"}],
+        "color_backbone": [{"params":["string","string"],"returns":"int"}],
+        "clear_annotations": [{"params":[],"returns":"void"}]
       }
     },
     "Experience": {

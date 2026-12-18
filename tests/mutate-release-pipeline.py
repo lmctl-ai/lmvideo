@@ -48,6 +48,9 @@ mutations=[
  ('windows-sha256sum-stdin','scripts/install-hosts.sh','sha256sum < "$asset"','sha256sum "$asset"'),
  ('runtime-glibc-floor','scripts/verify-runtime-asset.py','GLIBC_FLOOR = (2, 34, 0)','GLIBC_FLOOR = (2, 35, 0)'),
  ('runtime-launcher-elf-check','scripts/verify-runtime-asset.py','max_glibc = max(max_glibc, check_elf(asset.name, launcher, machine, path))','pass'),
+ ('schema-lock-stale','schema/lmvideo.dsl.json','{\n','{\n '),
+ ('schema-bytes-crlf-check','scripts/check-schema-bytes.py',"if b'\\r' in actual:",'if False:'),
+ ('schema-bytes-mismatch-check','scripts/check-schema-bytes.py','if actual != expected or hashlib.sha256(actual).hexdigest() != digest:','if False:'),
 ]
 with tempfile.TemporaryDirectory(prefix='release-mutations-') as temporary:
  root=Path(temporary)
@@ -59,6 +62,7 @@ with tempfile.TemporaryDirectory(prefix='release-mutations-') as temporary:
  shutil.copy2(ROOT/'README.md',root/'README.md')
  shutil.copy2(ROOT/'.gitattributes',root/'.gitattributes')
  shutil.copy2(ROOT/'toolchain.lock.json',root/'toolchain.lock.json')
+ shutil.copytree(ROOT/'schema',root/'schema')
  (root/'examples').mkdir()
  shutil.copy2(ROOT/'examples/svg-compact-pptx.lms',root/'examples/svg-compact-pptx.lms')
  (root/'packaging').mkdir()
